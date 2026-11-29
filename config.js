@@ -156,7 +156,7 @@ window.WOS = {
 
   /* ---------- volunteer ---------- */
   volunteerUrl:  "https://docs.google.com/spreadsheets/d/1GHON5g2QmFFZ7DXIFw4bid8InBzlzmE4Jw2GdTTLgUg/edit?usp=sharing",  /* real volunteer sign-up sheet */
-  volunteerText: "Volunteers are crucial to the success of the event — from running raffle tables to working the doors. Everyone gets a role that matters, and hours count toward NHS and other service requirements.",
+  volunteerText: "Volunteers are crucial to the success of the event — from selling raffle tickets and baked goods to running the scoreboard. Everyone gets a role that matters, and hours count toward NHS and other service requirements.",
 
   /* ---------- assets (swap these each year — paths are site-root absolute) ----------
      The "?v=2" on the end is a version tag, not part of the file name. If you ever
