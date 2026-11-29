@@ -45,7 +45,7 @@ if(window.IntersectionObserver&&!(window.matchMedia&&window.matchMedia('(prefers
   <section class="page-head"><div class="wrap inner">
     <div class="eyebrow">Win big, give back</div>
     <h1>Raffle Baskets</h1>
-    <p>Baskets donated by local families and businesses — every ticket you buy supports the scholarship.</p>
+    <p>Baskets donated by LB teams, clubs, families and local businesses. Every ticket you buy supports the scholarship.</p>
   </div></section>
 
   <section class="section light">
@@ -53,7 +53,7 @@ if(window.IntersectionObserver&&!(window.matchMedia&&window.matchMedia('(prefers
       <div class="baskets" id="baskets"></div>
       <p class="note" id="raffle-note"></p>
       <!-- Raffle tickets are sold in person only (where/when is the raffleNote in config.js), so no online buy button -->
-      <div class="center-cta"><a class="btn btn-primary" href="/#gameday">See the Game Day schedule</a></div>
+      <div class="center-cta" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" id="donate-basket" href="mailto:info@weekofsports.com" target="_blank" rel="noopener">Donate a basket</a> <a class="btn btn-outline" href="/#gameday">See the Game Day schedule</a></div>
     </div>
   </section>
 </main>
@@ -63,8 +63,9 @@ if(window.IntersectionObserver&&!(window.matchMedia&&window.matchMedia('(prefers
     var b = (C.raffleBaskets||[]);
     document.getElementById('baskets').innerHTML = b.length ? b.map(function(x){
       return '<div class="basket reveal"><div class="bval">'+(x.value||'')+' value</div><h3>'+x.name+'</h3><p>'+(x.items||'')+'</p></div>';
-    }).join('') : '<p style="grid-column:1/-1;text-align:center;color:#52617a;font-size:16px">See this year’s baskets in person at Game Day. Want to donate one? Email <a href="mailto:info@weekofsports.com">info@weekofsports.com</a>.</p>';
+    }).join('') : '<p style="grid-column:1/-1;text-align:center;color:#52617a;font-size:16px">See this year’s baskets in person at Game Day. Want to donate one? Teams, clubs, families and local businesses are all welcome: fill out the sign-up form, then drop your basket off at any Liberty-Benton school office by Friday, January 8. Questions? Email <a href="mailto:info@weekofsports.com">info@weekofsports.com</a>.</p>';
     document.getElementById('raffle-note').textContent = C.raffleNote || '';
+    if (C.raffleDonateUrl) document.getElementById('donate-basket').href = C.raffleDonateUrl;
   };
 </script>
 <script src="/assets/page.js"></script>

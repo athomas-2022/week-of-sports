@@ -151,7 +151,8 @@ window.WOS = {
      The baskets are shown in person at Game Day, not listed online, so this stays empty and the
      raffle page says to see them at Game Day. (To ever list one: { name, value, items }.) */
   raffleBaskets: [],
-  raffleNote: "Raffle tickets are sold in person only, at Game Day on Saturday, January 9, at Liberty-Benton High School. Winners are drawn at the end of the 3rd quarter of the varsity boys game, and you don't need to be present to win.",   /* shown on the raffle page */
+  raffleDonateUrl: "https://forms.gle/aRgidHnfZRQFjqWN6",   /* "Donate a basket" sign-up form (Google Form on info@, replies go to the Raffle Basket Donations sheet) */
+  raffleNote: "Raffle tickets are $5 each or 5 for $20, sold in person only at Game Day on Saturday, January 9, at Liberty-Benton High School. Winners are drawn at the end of the 3rd quarter of the varsity boys game, and you don't need to be present to win.",   /* shown on the raffle page */
 
   /* ---------- volunteer ---------- */
   volunteerUrl:  "https://docs.google.com/spreadsheets/d/1GHON5g2QmFFZ7DXIFw4bid8InBzlzmE4Jw2GdTTLgUg/edit?usp=sharing",  /* real volunteer sign-up sheet */
