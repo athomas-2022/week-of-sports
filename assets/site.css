@@ -39,7 +39,7 @@ header.scrolled{background:rgba(8,26,48,.95);backdrop-filter:blur(8px);box-shado
 .brand{display:flex;align-items:center;gap:12px;font-family:'Oswald',system-ui,sans-serif;font-weight:700;letter-spacing:.04em;font-size:19px;color:#fff}
 .brand img{height:42px;width:auto;display:block}
 .nav-links{display:flex;gap:22px;margin-left:auto;font-family:'Oswald',system-ui,sans-serif;font-weight:500;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
-.nav-links a{color:var(--muted);transition:color .2s}.nav-links a:hover{color:#fff}
+.nav-links a{white-space:nowrap;color:var(--muted);transition:color .2s}.nav-links a:hover{color:#fff}
 .nav-ig{display:inline-flex;align-items:center;justify-content:center;color:var(--muted);transition:color .2s,transform .15s}
 .nav-ig:hover{color:#fff;transform:translateY(-1px)}
 .nav-social{display:flex;align-items:center;gap:16px}
@@ -61,12 +61,14 @@ header.scrolled + .ticker{top:54px}
 .nav-toggle[aria-expanded="true"] .bars::after{transform:translateY(-7px) rotate(-45deg)}
 
 .mnav{position:fixed;inset:0;z-index:58;overflow-y:auto;background:linear-gradient(165deg,var(--navy) 0%,#071a30 100%);
-  display:flex;flex-direction:column;justify-content:center;
+  display:flex;flex-direction:column;justify-content:flex-start;
   padding:clamp(94px,15vh,140px) 30px max(30px,env(safe-area-inset-bottom));
   opacity:0;visibility:hidden;transform:translateY(-10px);
   transition:opacity .3s ease,transform .4s cubic-bezier(.2,.7,.2,1),visibility 0s linear .3s}
 .mnav.open{opacity:1;visibility:visible;transform:none;
   transition:opacity .3s ease,transform .4s cubic-bezier(.2,.7,.2,1),visibility 0s}
+/* auto margins center the menu but let it scroll from the top when it is taller than the screen */
+.mnav>:first-child{margin-top:auto}.mnav>:last-child{margin-bottom:auto}
 .mnav-links{display:flex;flex-direction:column}
 .mnav .mlink{display:flex;align-items:center;justify-content:space-between;
   font-family:'Oswald',system-ui,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.04em;
@@ -80,8 +82,10 @@ header.scrolled + .ticker{top:54px}
 .mnav-ig{display:inline-flex;align-items:center;gap:9px;color:var(--muted);font-family:'Oswald',system-ui,sans-serif;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:13px;transition:color .2s}
 .mnav-ig:hover{color:#fff}
 .mnav-social{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px}
-@media(min-width:761px){.mnav{display:none}}
-@media(max-width:760px){
+/* 7 top-bar links need about 1040px; below that the menu button takes over */
+@media(min-width:1041px){.mnav{display:none}}
+@media(max-width:1040px){
+  .nav-links{display:none}
   .nav-toggle{display:inline-flex}
   .nav .nav-social,.nav .hdr-cta{display:none}
 }

@@ -18,7 +18,7 @@
 
   /* ---- header ---- */
   function FB_ICON(size){ return '<svg viewBox="0 0 24 24" width="'+size+'" height="'+size+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>'; }
-  var links =[['Home','/#top'],['About','/#about'],['Gear','/gear/'],['Donate','/#donate'],['Contact','/#contact'],['Volunteer','/#volunteer']];
+  var links =[['Home','/#top'],['About','/#about'],['Gear','/gear/'],['Raffle Baskets','/raffle-baskets/'],['Donate','/#donate'],['Contact','/#contact'],['Volunteer','/#volunteer']];
   var header = document.createElement('header');
   header.id = 'hdr';
   header.innerHTML = '<div class="wrap nav">'+
@@ -105,7 +105,7 @@
     drawer.querySelector('#mnavDonate').addEventListener('click', function(){ setOpen(false); window.openVenmo(); });
     var brand = header.querySelector('.brand'); if(brand) brand.addEventListener('click', function(){ if(isOpen()) setOpen(false); });
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && isOpen()) setOpen(false); });
-    window.addEventListener('resize', function(){ if(window.innerWidth > 760 && isOpen()) setOpen(false); });
+    window.addEventListener('resize', function(){ if(window.innerWidth > 1040 && isOpen()) setOpen(false); });
   })();
 
   window.openVenmo = function(){
