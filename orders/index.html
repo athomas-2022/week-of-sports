@@ -175,6 +175,8 @@
   .receipt .r-stamp{margin-top:16px;text-align:center;font-family:'Oswald',system-ui,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:15px;padding:11px;border-radius:10px}
   .receipt .r-stamp.paid{background:#e6f4ec;color:#15683e}
   .receipt .r-stamp.due{background:#f8efd8;color:#8a5a00}
+  .onote{margin-top:5px;font-size:12.5px;color:#8a5a00;background:#fff6e0;border:1px solid #f1dca8;border-radius:7px;padding:4px 8px;line-height:1.4}
+  .receipt .r-onote{margin-top:12px;font-size:12.5px;color:#0c2240;background:#fff6e0;border:1px solid #f1dca8;border-radius:8px;padding:8px 10px;line-height:1.45}
   .receipt .r-note{margin-top:14px;font-size:12px;color:#52617a;text-align:center;line-height:1.55}
   .receipt, .receipt *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 
@@ -203,6 +205,7 @@
     .rc-page .r-total{font-size:12px;padding-top:6px}
     .rc-page .r-stamp{font-size:9px;padding:4px;margin-top:6px}
     .rc-page .r-note{font-size:7.5px;margin-top:5px;line-height:1.4}
+    .rc-page .r-onote{font-size:7.5px;margin-top:5px;padding:3px 5px;line-height:1.35}
     /* a bigger order (6+ different items) lists in two columns, so it stays the height of a
        normal receipt and six still fit, with a faint rule under every item. Tested: six
        15-line bulk receipts, and six of the tallest one-column receipt, each fit one sheet. */
@@ -480,6 +483,7 @@
       else if(/(total|amount|price|cost|paid)/.test(k)&&m.total==null) m.total=idx;
       else if(/(delivery|pickup|ship|deliver)/.test(k)&&m.delivery==null) m.delivery=idx;
       else if(/(payment|pay|venmo|cash|method)/.test(k)&&m.payment==null) m.payment=idx;
+      else if(/^notes?$/.test(k)&&m.note==null) m.note=idx;   /* Andrew's own notes, e.g. a size swap to remember at hand-out */
     });
     return m;
   }
@@ -517,7 +521,7 @@
       var orderStr=g('order');
       var o={date:g('date'),name:g('name')||'—',phone:g('phone'),homeroom:g('homeroom'),
         order:orderStr,items:parseItems(orderStr),total:num(g('total')),totalRaw:g('total'),
-        delivery:g('delivery'),payment:g('payment'),paid:false};
+        delivery:g('delivery'),payment:g('payment'),note:g('note'),paid:false};
       o.key=[o.date,o.name,o.order,o.totalRaw].join('~~');
       out.push(o);
     }
@@ -693,7 +697,7 @@
         '<td class="dt num">'+esc(r.date||'—')+'</td>'+
         '<td><span class="nm">'+esc(r.name)+'</span></td>'+
         '<td>'+esc(r.homeroom||'—')+'</td>'+
-        '<td>'+esc(r.order||'—')+'</td>'+
+        '<td>'+esc(r.order||'—')+(r.note?'<div class="onote">'+esc(r.note)+'</div>':'')+'</td>'+
         '<td class="amt num">'+(r.totalRaw?esc(String(r.totalRaw).charAt(0)==='$'?r.totalRaw:money(r.total)):money(r.total))+'</td>'+
         '<td>'+tagFor(classifyDelivery(r.delivery))+'</td>'+
         '<td>'+tagFor(classifyPayment(r.payment))+'</td>'+
@@ -707,6 +711,7 @@
           (r.date?'<div class="df"><div class="dk">Submitted</div><div class="dv num">'+esc(r.date)+'</div></div>':'')+
           (r.delivery?'<div class="df"><div class="dk">Delivery</div><div class="dv">'+esc(r.delivery)+'</div></div>':'')+
           (r.payment?'<div class="df"><div class="dk">Payment</div><div class="dv">'+esc(r.payment)+'</div></div>':'')+
+          (r.note?'<div class="df"><div class="dk">Note</div><div class="dv">'+esc(r.note)+'</div></div>':'')+
           '<div class="df"><div class="dk">Total</div><div class="dv num">'+money(r.total)+'</div></div>'+
         '</div><div style="padding:2px 14px 16px"><button class="btn-sm receipt-btn" data-key="'+esc(r.key)+'"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Print receipt</button></div></td></tr>';
       }
@@ -1233,6 +1238,7 @@
         '<ul class="r-list">'+items+'</ul>'+
         '<div class="r-total"><span>Total</span><span>'+totalTxt+'</span></div>'+
         stamp+payline+
+        (r.note?'<div class="r-onote">'+esc(r.note)+'</div>':'')+
         '<div class="r-note">Thank you for supporting the Andrew Walker Memorial Scholarship.</div>'+
       '</div></div>';
   }
