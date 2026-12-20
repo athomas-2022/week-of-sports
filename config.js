@@ -156,6 +156,7 @@ window.WOS = {
 
   /* ---------- volunteer ---------- */
   volunteerUrl:  "https://docs.google.com/spreadsheets/d/1GHON5g2QmFFZ7DXIFw4bid8InBzlzmE4Jw2GdTTLgUg/edit?usp=sharing",  /* real volunteer sign-up sheet */
+  bakedGoodsUrl: "https://docs.google.com/spreadsheets/d/1gwP38BFu2C7sugGnmqeygonHAfgr_-9juCWP1xXfpD0/edit?usp=sharing",  /* bake sale sign-up sheet (info@, anyone with link can edit); shows a "Sign up to bake" button next to the volunteer one */
   volunteerText: "Volunteers are crucial to the success of the event — from selling raffle tickets and baked goods to running the scoreboard. Everyone gets a role that matters, and hours count toward NHS and other service requirements.",
 
   /* ---------- assets (swap these each year — paths are site-root absolute) ----------

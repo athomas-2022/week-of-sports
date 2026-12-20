@@ -267,7 +267,10 @@ if(window.IntersectionObserver&&!(window.matchMedia&&window.matchMedia('(prefers
   <div class="wrap">
     <h2>We need your help</h2>
     <p id="vol-text"></p>
-    <a class="btn btn-white" id="vol-link" target="_blank">Sign up to volunteer</a>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-white" id="vol-link" target="_blank">Sign up to volunteer</a>
+      <a class="btn btn-ghost" id="bake-link" target="_blank" rel="noopener" hidden>Sign up to bake</a>
+    </div>
   </div>
 </section>
 
@@ -423,6 +426,7 @@ if(window.IntersectionObserver&&!(window.matchMedia&&window.matchMedia('(prefers
   S('gd-where').textContent = C.location;
   S('vol-link').href = C.volunteerUrl;
   S('vol-text').textContent = C.volunteerText || '';
+  if (C.bakedGoodsUrl) { S('bake-link').href = C.bakedGoodsUrl; S('bake-link').hidden = false; }
   S('donation-form-link').href = C.donationFormUrl || '#';
   S('scholarship-link').href = C.scholarshipUrl || '#';
   S('ways').innerHTML = (C.giveWays||[]).map(function(w){return '<div class="way"><h4>'+w.title+'</h4><p>'+w.text+'</p></div>';}).join('');
